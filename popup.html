@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-brand="youtube">
 <head>
 <meta charset="utf-8">
 <title>TrustyTranscript for YouTube</title>
@@ -7,13 +7,13 @@
 <link rel="stylesheet" href="popup.css">
 <style>
   /* Natural width, left-aligned with the labels below. The round icon echoes the button under the video. */
-  /* ~14px of visible space above and below the copy row (the rows below sit closer, 4px gap): the header's icon button leaves
-     ~6px empty under the title, so the top needs 4px extra and the bottom 9px. */
-  #copy { justify-self: start; margin: 4px 0 9px; display: flex; align-items: center; gap: 10px; padding: 0; border: 0; border-radius: 16px;
+  /* ~14px of space below the header line and above the first switch (10px margin + the 4px grid gap), equal on both sides. */
+  #copy { justify-self: start; margin: 10px 0; display: flex; align-items: center; gap: 10px; padding: 0; border: 0; border-radius: 16px;
     background: none; color: var(--fg); font: inherit; text-align: left; cursor: pointer; }
   #copy .dot { width: 32px; height: 32px; flex: none; border-radius: 50%; display: grid; place-items: center;
-    background: var(--accent); color: var(--on-accent); transition: transform .15s; }
-  #copy:hover .dot { transform: scale(1.08); }
+    background: var(--accent); color: var(--on-accent); transition: transform .15s, box-shadow .2s; }
+  /* A soft accent halo on hover and keyboard focus. */
+  #copy:hover .dot, #copy:focus-visible .dot { transform: scale(1.08); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 20%, transparent); }
   #copy .dot svg { width: 15px; height: 15px; }
   #copy strong { display: block; font-size: 12px; font-weight: 600; line-height: 1.25; }
   #copy small { display: block; color: var(--muted); font-size: 10px; }
