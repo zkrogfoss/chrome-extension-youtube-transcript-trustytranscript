@@ -1,0 +1,42 @@
+/* Trusty extensions: shared popup styles. Identical file in every repo (copy it, don't edit one copy); see AGENTS.md "Design system".
+   Extension-specific rules stay in that popup.html's own <style>. */
+:root {
+  --bg: #ffffff; --fg: #18181b; --muted: #71717a; --line: #e4e4e7; --soft: #f4f4f5;
+  --accent: #4f46e5; --on-accent: #ffffff; --err: #c4493c; --off: #d4d4d8;
+}
+[data-theme="dark"] {
+  --bg: #18181b; --fg: #fafafa; --muted: #a1a1aa; --line: #3f3f46; --soft: #232327;
+  --accent: #818cf8; --on-accent: #18181b; --err: #ff8a7a; --off: #52525b;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+/* Content is 11px; only the header (h1) is 13px. Top padding is smaller because the header's icon button adds ~6px above the
+   title, so the title and the last row sit about the same distance from the top and bottom edges. Settings rows sit 4px apart. */
+body { margin: 0; width: 260px; padding: 10px 16px 16px; display: grid; gap: 4px;
+  background: var(--bg); color: var(--fg); font: 11px/1.4 system-ui, -apple-system, sans-serif; }
+header { display: flex; align-items: center; justify-content: space-between; }
+h1 { margin: 0; font-size: 13px; font-weight: 600; }
+.icon-btn { width: 30px; height: 30px; border: 0; border-radius: 8px; background: transparent; color: var(--muted);
+  display: grid; place-items: center; cursor: pointer; }
+.icon-btn:hover { background: var(--soft); color: var(--fg); }
+svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+[data-theme="dark"] .moon, [data-theme="light"] .sun { display: none; }
+
+/* Switch row: <label for="x">Text <span class="switch"><input id="x" type="checkbox"><span class="track"></span></span></label> */
+label { display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; color: var(--fg); }
+.switch { position: relative; width: 31px; height: 17px; flex: none; }
+.switch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.track { position: absolute; inset: 0; border-radius: 999px; background: var(--off); transition: background .15s; }
+/* White knob in both themes: a knob in the page colour looked dark and weak on the accent. */
+.track::after { content: ""; position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.3); transition: transform .15s; }
+input:checked + .track { background: var(--accent); }
+input:checked + .track::after { transform: translateX(14px); }
+input:focus-visible + .track, button:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+
+/* Status line: plain muted text, red only for errors (class "err"). */
+#note { margin: 0; font-size: 11px; color: var(--muted); }
+/* Collapses when there is no message, so it doesn't add empty space above the bottom padding. */
+#note:empty { display: none; }
+#note.err { color: var(--err); }
+@media (prefers-reduced-motion: reduce) { .track, .track::after { transition: none; } }
