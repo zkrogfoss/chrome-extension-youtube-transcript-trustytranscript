@@ -15,6 +15,8 @@
 [data-theme="dark"][data-brand="youtube"] { --accent: #ff4e45; --on-accent: #ffffff; }
 :root[data-brand="tabs"] { --accent: #0f766e; --on-accent: #ffffff; }
 [data-theme="dark"][data-brand="tabs"] { --accent: #2dd4bf; --on-accent: #18181b; }
+:root[data-brand="groups"] { --accent: #ea580c; --on-accent: #ffffff; }
+[data-theme="dark"][data-brand="groups"] { --accent: #fb923c; --on-accent: #18181b; }
 * { box-sizing: border-box; }
 /* Content is 11px; only the header (h1) is 13px. Top padding is smaller because the header's icon button adds ~6px above the
    title, so the title and the last row sit about the same distance from the top and bottom edges. Settings rows sit 4px apart.
@@ -53,12 +55,12 @@ input:focus-visible + .track, button:focus-visible { outline: 2px solid var(--fg
 
 /* Text field and buttons (TrustyTabs). Classes, so they never touch the switch checkbox above or another popup's own controls. */
 .field { width: 100%; padding: 9px 11px; font: inherit; font-size: 12px; color: var(--fg); background: var(--soft);
-  border: 1px solid transparent; border-radius: 8px; outline: none; transition: border-color .15s, box-shadow .15s; }
+  border: 1px solid transparent; border-radius: 8px; outline: none; transition: border-color .15s; }
 /* Dimmer than real text and than the muted captions around it: a hint, not content (opacity, so it follows both themes). */
 /* Light needs more opacity than dark: grey on the pale field fades out much faster than light text on the dark one. */
 .field::placeholder { color: var(--muted); opacity: .55; }
 [data-theme="dark"] .field::placeholder { opacity: .35; }
-.field:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+.field:focus { border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); } /* 1px accent border, dimmed with the line colour, no glow (user, 2026-12-01) */
 .btn { padding: 8px 12px; font: inherit; font-weight: 500; color: var(--fg); cursor: pointer; background: transparent;
   border: 1px solid var(--line); border-radius: 8px; transition: background .15s, opacity .15s; }
 .btn:hover { background: var(--soft); }
