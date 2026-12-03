@@ -1,5 +1,6 @@
 {
   "manifest_version": 3,
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoRf4SANv1ZQ2cdPTpoxF2lc2QUFoqedFreJzUmdDWB8w4NvfPMakabCW9VRHrIHA79zZLBflfkpYlMF7Piryd6rsk3Md+ncnnfysN/SZH9wlIoAqowhowPJ2gStpTz0qzHlzqgb1HO0oWGhgvTp9FsvYYNogU9fW+Xy/4gUizgaFHpbwnCEAAzDl3HA1ofUPucPC5h3ZQOtfrRPHPnxi7JpJDMFhZfp3p/Lf8xte6nyk/BMJX/OPiucjEnSg8NT76/PWnH43/XsvYiI9KvYbnlnGQeHPbiDjxQkvPHV/yB57msfDeOEfCBLtwQYdLsK08AoYJJJStvNUSaqVYsQBtwIDAQAB",
   "name": "TrustyTranscript for YouTube",
   "version": "1.0.0",
   "description": "Copy a YouTube video's transcript in one click, with or without timestamps. From the toolbar or right under the video.",
