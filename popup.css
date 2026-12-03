@@ -15,8 +15,10 @@
 [data-theme="dark"][data-brand="youtube"] { --accent: #ff4e45; --on-accent: #ffffff; }
 :root[data-brand="tabs"] { --accent: #0f766e; --on-accent: #ffffff; }
 [data-theme="dark"][data-brand="tabs"] { --accent: #2dd4bf; --on-accent: #18181b; }
-:root[data-brand="groups"] { --accent: #ea580c; --on-accent: #ffffff; }
-[data-theme="dark"][data-brand="groups"] { --accent: #fb923c; --on-accent: #18181b; }
+/* TrustyGroups: a soft orange (user, 2026-12-03: the switches must match the New-group button and the moons), = #ea580c / #fb923c
+   mixed 60% with --muted, the shade those icons had. */
+:root[data-brand="groups"] { --accent: #ba6238; --on-accent: #ffffff; }
+[data-theme="dark"][data-brand="groups"] { --accent: #d79868; --on-accent: #18181b; }
 * { box-sizing: border-box; }
 /* Content is 11px; only the header (h1) is 13px. Top padding is smaller because the header's icon button adds ~6px above the
    title, so the title and the last row sit about the same distance from the top and bottom edges. Settings rows sit 4px apart.
